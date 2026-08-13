@@ -139,11 +139,39 @@ class PaymentController extends Controller
           'triggered_at'      => now()->toIso8601String(),
         ];
 
+        // 1. Try sending webhook to n8n
         try {
             Http::timeout(3)->post($webhookUrl, $payload);
             Log::info("n8n webhook triggered for product {$product->sku}");
         } catch (\Throwable $e) {
-            Log::warning("n8n webhook call skipped/failed: " . $e->getMessage());
+            Log::warning("n8n webhook call skipped/failed (offline): " . $e->getMessage());
+        }
+
+        // 2. Automated Purchase Request & Log Creation (Fallback Engine)
+        try {
+            $pr = \App\Models\PurchaseRequest::create([
+                'request_number' => \App\Models\PurchaseRequest::generateRequestNumber(),
+                'status'         => 'REQUESTED',
+                'reason'         => "Automated Replenishment for {$product->name} (Stock: {$product->stock}, Min: {$product->minimum_stock})",
+            ]);
+
+            $pr->items()->create([
+                'product_id'    => $product->id,
+                'quantity'      => $suggestedReorder,
+                'current_stock' => $product->stock,
+                'minimum_stock' => $product->minimum_stock,
+            ]);
+
+            \App\Models\AutomationLog::create([
+                'event'        => 'LOW_STOCK_DETECTED',
+                'product_id'   => $product->id,
+                'action'       => "Created Purchase Request {$pr->request_number} for {$suggestedReorder} units",
+                'reference'    => $pr->request_number,
+                'triggered_by' => 'n8n Replenishment Engine',
+                'payload'      => $payload,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error("Failed to create automated PR: " . $e->getMessage());
         }
     }
 }
