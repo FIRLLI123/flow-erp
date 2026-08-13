@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\SalesOrderController;
 
@@ -40,3 +41,8 @@ Route::apiResource('customers', CustomerController::class);
 Route::get('orders',        [SalesOrderController::class, 'index']);
 Route::post('orders',       [SalesOrderController::class, 'store']);
 Route::get('orders/{order}', [SalesOrderController::class, 'show']);
+
+// ── Payments (Mock Gateway) ───────────────────────────────────────────────
+Route::get('payments',           [PaymentController::class, 'index']);
+Route::post('payments',          [PaymentController::class, 'store']);
+Route::get('payments/{payment}', [PaymentController::class, 'show']);
