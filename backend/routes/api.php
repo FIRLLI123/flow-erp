@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\ProductImportController;
 use App\Http\Controllers\Api\PurchaseRequestController;
 use App\Http\Controllers\Api\SalesOrderController;
 use App\Http\Controllers\Api\WebhookController;
@@ -36,6 +37,10 @@ Route::apiResource('categories', CategoryController::class);
 Route::get('products/{product}/movements',      [ProductController::class, 'movements']);
 Route::post('products/{product}/adjust-stock',  [ProductController::class, 'adjustStock']);
 Route::apiResource('products', ProductController::class);
+
+// ── External API Integration ──────────────────────────────────────────────
+Route::get('integrations/products/external', [ProductImportController::class, 'fetchExternalCatalog']);
+Route::post('integrations/products/import',   [ProductImportController::class, 'importProduct']);
 
 // ── Customer Management ───────────────────────────────────────────────────
 Route::apiResource('customers', CustomerController::class);
