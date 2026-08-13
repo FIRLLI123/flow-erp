@@ -2,7 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\SalesOrderController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +29,14 @@ Route::get('/health', function () {
 Route::apiResource('categories', CategoryController::class);
 
 // ── Inventory: Products ───────────────────────────────────────────────────
-Route::get('products/{product}/movements', [ProductController::class, 'movements']);
+Route::get('products/{product}/movements',      [ProductController::class, 'movements']);
 Route::post('products/{product}/adjust-stock',  [ProductController::class, 'adjustStock']);
 Route::apiResource('products', ProductController::class);
+
+// ── Customer Management ───────────────────────────────────────────────────
+Route::apiResource('customers', CustomerController::class);
+
+// ── Sales Orders ──────────────────────────────────────────────────────────
+Route::get('orders',        [SalesOrderController::class, 'index']);
+Route::post('orders',       [SalesOrderController::class, 'store']);
+Route::get('orders/{order}', [SalesOrderController::class, 'show']);

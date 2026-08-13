@@ -99,3 +99,90 @@ export interface StockMovement {
   notes: string | null;
   created_at: string;
 }
+
+// ─────────────────────────────────────────────
+// Customer
+// ─────────────────────────────────────────────
+
+export interface Customer {
+  id: number;
+  code: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  sales_orders_count?: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CustomerForm {
+  code: string;
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+}
+
+// ─────────────────────────────────────────────
+// Sales Order
+// ─────────────────────────────────────────────
+
+export type OrderStatus = 'DRAFT' | 'PENDING_PAYMENT' | 'PAID' | 'COMPLETED';
+
+export interface SalesOrderItem {
+  id: number;
+  sales_order_id: number;
+  product_id: number;
+  quantity: number;
+  price: number;
+  subtotal: number;
+  product?: Product;
+}
+
+export interface SalesOrder {
+  id: number;
+  order_number: string;
+  customer_id: number;
+  status: OrderStatus;
+  subtotal: number;
+  tax: number;
+  total: number;
+  notes: string | null;
+  items_count?: number;
+  customer?: Customer;
+  items?: SalesOrderItem[];
+  payment?: Payment;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface OrderItemForm {
+  product_id: number;
+  quantity: number;
+}
+
+export interface OrderForm {
+  customer_id: number | string;
+  notes: string;
+  items: OrderItemForm[];
+}
+
+// ─────────────────────────────────────────────
+// Payment (stub — built in Phase 4)
+// ─────────────────────────────────────────────
+
+export type PaymentStatus = 'PENDING' | 'PAID' | 'FAILED';
+export type PaymentMethod = 'QRIS' | 'BANK_TRANSFER' | 'VIRTUAL_ACCOUNT';
+
+export interface Payment {
+  id: number;
+  sales_order_id: number;
+  transaction_number: string;
+  payment_method: PaymentMethod;
+  amount: number;
+  status: PaymentStatus;
+  paid_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
