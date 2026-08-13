@@ -6,8 +6,10 @@ import Link from 'next/link';
 import { orderService } from '@/services/orderService';
 import type { SalesOrder, OrderStatus } from '@/types';
 
-function formatRupiah(n: number) {
-  return 'Rp ' + n.toLocaleString('id-ID');
+function formatRupiah(n: number | string) {
+  const val = typeof n === 'string' ? parseFloat(n) : n;
+  if (isNaN(val)) return 'Rp 0';
+  return 'Rp ' + Math.round(val).toLocaleString('id-ID');
 }
 
 function formatDate(d: string) {

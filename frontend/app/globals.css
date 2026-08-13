@@ -9,28 +9,28 @@
 ───────────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --color-primary:       #6366f1;   /* indigo-500  */
-  --color-primary-dark:  #4f46e5;   /* indigo-600  */
-  --color-primary-light: #818cf8;   /* indigo-400  */
+  --color-primary:       #4f46e5;   /* indigo-600  */
+  --color-primary-dark:  #4338ca;   /* indigo-700  */
+  --color-primary-light: #6366f1;   /* indigo-500  */
 
-  /* Surface */
-  --color-bg:            #0f0f17;
-  --color-surface:       #16161f;
-  --color-surface-2:     #1e1e2a;
-  --color-surface-3:     #26263a;
-  --color-border:        #2a2a3d;
-  --color-border-light:  #333348;
+  /* Surface (Clean Light Theme) */
+  --color-bg:            #f8fafc;   /* slate-50    */
+  --color-surface:       #ffffff;   /* white       */
+  --color-surface-2:     #f1f5f9;   /* slate-100   */
+  --color-surface-3:     #e2e8f0;   /* slate-200   */
+  --color-border:        #e2e8f0;   /* slate-200   */
+  --color-border-light:  #cbd5e1;   /* slate-300   */
 
-  /* Text */
-  --color-text:          #e8e8f0;
-  --color-text-muted:    #8b8ba8;
-  --color-text-faint:    #555570;
+  /* Text (Light Theme) */
+  --color-text:          #0f172a;   /* slate-900   */
+  --color-text-muted:    #475569;   /* slate-600   */
+  --color-text-faint:    #94a3b8;   /* slate-400   */
 
   /* Status */
-  --color-success:   #22c55e;
-  --color-warning:   #f59e0b;
-  --color-danger:    #ef4444;
-  --color-info:      #3b82f6;
+  --color-success:   #16a34a;
+  --color-warning:   #d97706;
+  --color-danger:    #dc2626;
+  --color-info:      #2563eb;
 
   /* Sidebar */
   --sidebar-width: 240px;

@@ -6,8 +6,10 @@ import { productService } from '@/services/productService';
 import { categoryService } from '@/services/categoryService';
 import type { Product, Category } from '@/types';
 
-function formatRupiah(n: number) {
-  return 'Rp ' + n.toLocaleString('id-ID');
+function formatRupiah(n: number | string) {
+  const val = typeof n === 'string' ? parseFloat(n) : n;
+  if (isNaN(val)) return 'Rp 0';
+  return 'Rp ' + Math.round(val).toLocaleString('id-ID');
 }
 
 function StockBadge({ product }: { product: Product }) {
