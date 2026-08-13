@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AutomationLogController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CustomerController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProductImportController;
@@ -29,6 +30,9 @@ Route::get('/health', function () {
         ],
     ]);
 });
+
+// ── Dashboard Metrics ─────────────────────────────────────────────────────
+Route::get('/dashboard', [DashboardController::class, 'index']);
 
 // ── Inventory: Categories ─────────────────────────────────────────────────
 Route::apiResource('categories', CategoryController::class);
