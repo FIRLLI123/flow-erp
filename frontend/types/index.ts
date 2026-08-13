@@ -186,3 +186,45 @@ export interface Payment {
   created_at: string;
   updated_at: string;
 }
+
+// ─────────────────────────────────────────────
+// Purchase Request (Replenishment)
+// ─────────────────────────────────────────────
+
+export type PRStatus = 'DRAFT' | 'REQUESTED' | 'COMPLETED';
+
+export interface PurchaseRequestItem {
+  id: number;
+  purchase_request_id: number;
+  product_id: number;
+  quantity: number;
+  current_stock: number;
+  minimum_stock: number;
+  product?: Product;
+}
+
+export interface PurchaseRequest {
+  id: number;
+  request_number: string;
+  status: PRStatus;
+  reason: string | null;
+  items?: PurchaseRequestItem[];
+  created_at: string;
+  updated_at: string;
+}
+
+// ─────────────────────────────────────────────
+// Automation Log
+// ─────────────────────────────────────────────
+
+export interface AutomationLog {
+  id: number;
+  event: string;
+  product_id: number | null;
+  action: string;
+  reference: string | null;
+  triggered_by: string;
+  payload: Record<string, unknown> | null;
+  product?: Product;
+  created_at: string;
+}

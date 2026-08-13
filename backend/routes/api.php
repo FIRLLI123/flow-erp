@@ -1,11 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AutomationLogController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CustomerController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\ProductController;
+use App\Http\Controllers\Api\PurchaseRequestController;
 use App\Http\Controllers\Api\SalesOrderController;
+use App\Http\Controllers\Api\WebhookController;
 
 /*
 |--------------------------------------------------------------------------
@@ -46,3 +49,13 @@ Route::get('orders/{order}', [SalesOrderController::class, 'show']);
 Route::get('payments',           [PaymentController::class, 'index']);
 Route::post('payments',          [PaymentController::class, 'store']);
 Route::get('payments/{payment}', [PaymentController::class, 'show']);
+
+// ── Purchase Requests (Replenishment) ──────────────────────────────────────
+Route::get('purchase-requests',                   [PurchaseRequestController::class, 'index']);
+Route::post('purchase-requests',                  [PurchaseRequestController::class, 'store']);
+Route::get('purchase-requests/{purchaseRequest}', [PurchaseRequestController::class, 'show']);
+Route::post('purchase-requests/{purchaseRequest}/complete', [PurchaseRequestController::class, 'complete']);
+
+// ── Automation & Webhooks ─────────────────────────────────────────────────
+Route::post('webhooks/stock-low', [WebhookController::class, 'handleStockLow']);
+Route::get('automation-logs',     [AutomationLogController::class, 'index']);
